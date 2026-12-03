@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Para ti</title>
+  <meta name="description" content="Una pequeña historia, contada escena por escena." />
+  <meta name="theme-color" content="#12294a" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Para ti" />
+  <meta property="og:description" content="Una pequeña historia, contada escena por escena." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%99%3C/text%3E%3C/svg%3E" />
+  <!-- Marca que hay JS antes de pintar: si no hay JS, el contenido se ve igual -->
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+  <nav class="scene-dots" id="sceneDots" aria-label="Escenas de la historia"></nav>
+
+  <main class="story">
+    <!-- ==========================================
+         INICIO / PORTADA
+         ========================================== -->
+    <section class="scene scene--inicio" data-scene>
+      <div class="halo halo--uno"></div>
+      <div class="halo halo--dos"></div>
+
+      <div class="content">
+        <span class="tag">Con todo el cariño que habita en mi corazón</span>
+        <h1>HEEEEY</h1>
+        <p>Sí... tú. Quiero contarte una pequeña historia.</p>
+        <button class="hint" id="btnComenzar" type="button">Desliza para comenzar ↓</button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         I · LA PROGRAMACIÓN
+         ========================================== -->
+    <section class="scene" data-scene>
+      <div class="halo halo--dos"></div>
+
+      <div class="layout">
+        <div class="visual">
+          <svg viewBox="0 0 320 260" class="ilustracion" aria-hidden="true">
+            <circle cx="160" cy="130" r="92" class="svg-circulo" />
+            <path d="M45 182 Q 110 138, 168 164 T 282 132" fill="none" class="svg-trazo-principal" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M68 208 C 122 174, 198 174, 252 208" fill="none" class="svg-trazo-suave" stroke-width="1.8" stroke-linecap="round" />
+            <circle class="destello" cx="218" cy="84" r="4.5" />
+            <circle class="destello" cx="98" cy="96" r="3.5" />
+          </svg>
+        </div>
+
+        <div class="text-box">
+          <h2>I</h2>
+          <p>
+            Amo la programación, así que decidí contarte esta pequeña
+            historia a través de esta web, y sé que lo vas a entender.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         II · LA MUDANZA A CARTAGO
+         ========================================== -->
+    <section class="scene" data-scene>
+      <div class="halo halo--uno"></div>
+
+      <div class="layout layout--invertido">
+        <div class="visual">
+          <svg viewBox="0 0 320 260" class="ilustracion" aria-hidden="true">
+            <circle cx="160" cy="130" r="84" class="svg-circulo" />
+            <path
+              d="M160 176 C 160 176, 106 138, 106 102 C 106 83, 121 70, 138 70 C 149 70, 157 76, 160 83 C 163 76, 171 70, 182 70 C 199 70, 214 83, 214 102 C 214 138, 160 176, 160 176 Z"
+              fill="none" class="svg-trazo-principal corazon-suave" stroke-width="2.2" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <div class="text-box">
+          <h2>II</h2>
+          <p>
+            Hace un tiempo me mudé a Cartago. Tenía mucho miedo y no sabía
+            ni cómo iba a sobrevivir, pues todo el mundo decía que me deprimiría
+            estando sola, así que le pedía a Dios que me ayudara...
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         III · BUSCANDO DÓNDE VIVIR
+         ========================================== -->
+    <section class="scene" data-scene>
+      <div class="halo halo--dos"></div>
+
+      <div class="layout">
+        <div class="visual">
+          <svg viewBox="0 0 320 260" class="ilustracion" aria-hidden="true">
+            <circle cx="160" cy="130" r="88" class="svg-circulo" />
+            <path d="M55 170 Q 160 95, 265 170" fill="none" class="svg-trazo-principal" stroke-width="2.4" stroke-linecap="round" />
+            <circle class="destello" cx="160" cy="95" r="4.5" />
+          </svg>
+        </div>
+
+        <div class="text-box">
+          <h2>III</h2>
+          <p>
+            Y así fue: me ayudó. Cuando busqué dónde vivir, parecía que no
+            tenía suerte; no había ningún lugar donde vivir, todo estaba ocupado...
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         IV · EL LUGAR (BRÚJULA)
+         ========================================== -->
+    <section class="scene" data-scene>
+      <div class="halo halo--uno"></div>
+
+      <div class="layout layout--invertido">
+        <div class="visual">
+          <svg viewBox="0 0 320 260" class="ilustracion" aria-hidden="true">
+            <defs>
+              <linearGradient id="gradBrujula" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#8fb4d9" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#efc3b3" stop-opacity="0.10" />
+              </linearGradient>
+            </defs>
+
+            <circle cx="160" cy="130" r="68" fill="url(#gradBrujula)" class="s-bruma" stroke-width="1.4" stroke-dasharray="4 6" opacity="0.8" />
+            <line x1="160" y1="44" x2="160" y2="216" class="s-bruma" stroke-width="1" opacity="0.35" />
+            <line x1="74" y1="130" x2="246" y2="130" class="s-bruma" stroke-width="1" opacity="0.35" />
+
+            <g class="aguja-calma">
+              <polygon points="160,130 194,86 168,138" class="f-calido" opacity="0.85" />
+              <polygon points="160,130 126,174 152,122" class="f-bruma" opacity="0.45" />
+            </g>
+
+            <circle cx="160" cy="130" r="4.5" class="f-texto" />
+            <circle class="destello" cx="212" cy="74" r="3.5" />
+          </svg>
+        </div>
+
+        <div class="text-box">
+          <h2>IV</h2>
+          <p>
+            Pero entonces Ligia me confirmó el lugar. Era casi que mi única opción,
+            así que acepté venir a ver lo que había, y no me convencía; era por compartir
+            la cocina y el baño, claro. Pero Dios sabía bien lo que hacía.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         V · USTEDES EN MI CAMINO (VENTANA)
+         ========================================== -->
+    <section class="scene" data-scene>
+      <div class="halo halo--dos"></div>
+
+      <div class="layout">
+        <div class="visual">
+          <svg viewBox="0 0 320 260" class="ilustracion" aria-hidden="true">
+            <defs>
+              <linearGradient id="gradVentana" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#8fb4d9" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#efc3b3" stop-opacity="0.14" />
+              </linearGradient>
+            </defs>
+
+            <rect x="96" y="48" width="128" height="164" rx="18" fill="url(#gradVentana)" class="s-bruma" stroke-width="1.8" />
+            <line x1="160" y1="48" x2="160" y2="212" class="s-bruma" stroke-width="1.1" opacity="0.45" />
+            <line x1="96" y1="142" x2="224" y2="142" class="s-bruma" stroke-width="1.1" opacity="0.45" />
+
+            <circle class="destello" cx="188" cy="112" r="9" />
+            <path d="M98 168 Q 160 152, 222 170" fill="none" class="s-calido" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <div class="text-box">
+          <h2>V</h2>
+          <p>
+            Los puso a ustedes en mi camino, y sobre todo te puso a ti en
+            mi camino. Me alegro de que nos lleváramos bien, pero les tomé tanto
+            cariño (sobre todo a ti) que al final no pude irme como tenía planeado.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         VI · ¿POR QUÉ TE CUENTO ESTO? (RELOJ DE ARENA)
+         ========================================== -->
+    <section class="scene" data-scene>
+      <div class="halo halo--uno"></div>
+
+      <div class="layout layout--invertido">
+        <div class="visual">
+          <svg viewBox="0 0 320 260" class="ilustracion" aria-hidden="true">
+            <defs>
+              <linearGradient id="gradReloj" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#8fb4d9" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#efc3b3" stop-opacity="0.16" />
+              </linearGradient>
+            </defs>
+
+            <path d="M104 62 L216 62 C 216 106, 178 122, 160 130 C 142 122, 104 106, 104 62 Z" fill="url(#gradReloj)" class="s-bruma" stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M160 130 C 178 138, 216 154, 216 198 L104 198 C 104 154, 142 138, 160 130 Z" fill="url(#gradReloj)" class="s-bruma" stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M122 195 Q 160 174, 198 195 Z" class="f-calido" opacity="0.55" />
+            <line x1="160" y1="96" x2="160" y2="182" class="s-calido" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="3 5" />
+            <circle class="destello" cx="160" cy="84" r="4" />
+          </svg>
+        </div>
+
+        <div class="text-box">
+          <h2>VI</h2>
+          <p>
+            Y ya debes estar preguntándote: ¿por qué te cuento todo esto?
+            Es que ya te he dicho varias veces que te amo, y quizás no
+            me lo creas del todo, quién sabe, quizá por el poco tiempo que ha pasado;
+            o tal vez sí me lo crees, o yo qué sé. Pero por eso quiero venir a decirte algo...
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         VII · DECLARACIÓN
+         ========================================== -->
+    <section class="scene" data-scene>
+      <div class="halo halo--dos"></div>
+
+      <div class="layout">
+        <div class="visual">
+          <svg viewBox="0 0 320 260" class="ilustracion" aria-hidden="true">
+            <defs>
+              <linearGradient id="gradDeclaracion" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#8fb4d9" stop-opacity="0.24" />
+                <stop offset="100%" stop-color="#efc3b3" stop-opacity="0.22" />
+              </linearGradient>
+            </defs>
+
+            <circle cx="160" cy="130" r="78" fill="url(#gradDeclaracion)" />
+            <path d="M92 162 A 64 64 0 0 1 196 86" fill="none" class="s-bruma" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M228 98 A 64 64 0 0 1 124 174" fill="none" class="s-calido" stroke-width="2.4" stroke-linecap="round" />
+            <circle class="destello" cx="160" cy="130" r="6.5" />
+            <circle cx="160" cy="130" r="14" fill="none" class="s-calido" stroke-width="1" opacity="0.45" />
+          </svg>
+        </div>
+
+        <div class="text-box">
+          <h2>VII</h2>
+          <p>
+            Te amo, y cuando te lo digo, lo digo de verdad; si no, no estaría
+            haciendo todo esto. Cuando digo que te amo, lo digo porque...
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         VIII · QUIEN ERES (REFUGIO)
+         ========================================== -->
+    <section class="scene" data-scene>
+      <div class="halo halo--uno"></div>
+
+      <div class="layout layout--invertido">
+        <div class="visual">
+          <svg viewBox="0 0 320 260" class="ilustracion" aria-hidden="true">
+            <defs>
+              <linearGradient id="gradRefugio" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#8fb4d9" stop-opacity="0.20" />
+                <stop offset="100%" stop-color="#efc3b3" stop-opacity="0.14" />
+              </linearGradient>
+            </defs>
+
+            <path d="M48 188 Q 160 148, 272 188 L 272 212 L 48 212 Z" fill="url(#gradRefugio)" />
+            <path d="M64 176 Q 160 142, 256 176" fill="none" class="s-bruma" stroke-width="1.6" stroke-linecap="round" opacity="0.8" />
+            <circle cx="160" cy="92" r="24" fill="rgba(239, 195, 179, 0.10)" />
+            <circle class="destello" cx="160" cy="92" r="5.5" />
+            <line x1="160" y1="62" x2="160" y2="74" class="s-calido" stroke-width="1.5" stroke-linecap="round" opacity="0.7" />
+            <line x1="160" y1="110" x2="160" y2="122" class="s-calido" stroke-width="1.5" stroke-linecap="round" opacity="0.7" />
+          </svg>
+        </div>
+
+        <div class="text-box">
+          <h2>VIII</h2>
+          <p>
+            Amo quien eres, amo que prestas atención a las cosas...
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         IX · LOS DETALLES (BROTE)
+         ========================================== -->
+    <section class="scene" data-scene>
+      <div class="halo halo--dos"></div>
+
+      <div class="layout">
+        <div class="visual">
+          <svg viewBox="0 0 320 260" class="ilustracion" aria-hidden="true">
+            <defs>
+              <linearGradient id="gradIlusion" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#8fb4d9" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#efc3b3" stop-opacity="0.20" />
+              </linearGradient>
+            </defs>
+
+            <path d="M158 206 C 154 162, 162 122, 174 82" fill="none" class="s-bruma" stroke-width="2" stroke-linecap="round" />
+            <path d="M161 154 C 128 148, 108 124, 114 102 C 136 106, 154 126, 161 154 Z" fill="url(#gradIlusion)" class="s-bruma" stroke-width="1.6" stroke-linejoin="round" />
+            <path d="M167 128 C 198 120, 218 96, 212 74 C 190 78, 174 98, 167 128 Z" fill="url(#gradIlusion)" class="s-calido" stroke-width="1.7" stroke-linejoin="round" />
+            <circle class="destello" cx="176" cy="72" r="4.5" />
+            <circle class="destello" cx="102" cy="142" r="3" />
+            <circle class="destello" cx="222" cy="126" r="3.5" />
+          </svg>
+        </div>
+
+        <div class="text-box">
+          <h2>IX</h2>
+          <p>
+            Amo cómo te gustan los perfumes o cómo sueñas con tener un Subaru.
+            Amo lo gentil que eres y la manera en que demuestras preocupación por los demás.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         X · TU FE (ONDAS EN SINTONÍA)
+         ========================================== -->
+    <section class="scene" data-scene>
+      <div class="halo halo--uno"></div>
+
+      <div class="layout layout--invertido">
+        <div class="visual">
+          <svg viewBox="0 0 320 260" class="ilustracion" aria-hidden="true">
+            <defs>
+              <linearGradient id="gradSintonia" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#8fb4d9" stop-opacity="0.15" />
+                <stop offset="50%" stop-color="#efc3b3" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#8fb4d9" stop-opacity="0.15" />
+              </linearGradient>
+            </defs>
+
+            <ellipse cx="160" cy="130" rx="112" ry="48" fill="url(#gradSintonia)" />
+            <path d="M46 116 C 86 78, 122 158, 160 124 C 198 90, 234 148, 274 118" fill="none" class="s-bruma" stroke-width="2" stroke-linecap="round" />
+            <path d="M46 144 C 86 182, 122 102, 160 136 C 198 170, 234 112, 274 142" fill="none" class="s-calido" stroke-width="2.2" stroke-linecap="round" />
+            <circle class="destello" cx="110" cy="130" r="3.5" />
+            <circle class="destello" cx="160" cy="130" r="5" />
+            <circle class="destello" cx="210" cy="130" r="3.5" />
+          </svg>
+        </div>
+
+        <div class="text-box">
+          <h2>X</h2>
+          <p>
+            Admiro y amo tu relación con Dios, que siempre me digas «Que Dios la acompañe».
+            Amo cómo siempre lo pones primero.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         XI · TERCO Y SENTIMENTAL (PRISMA)
+         ========================================== -->
+    <section class="scene" data-scene>
+      <div class="halo halo--dos"></div>
+
+      <div class="layout">
+        <div class="visual">
+          <svg viewBox="0 0 320 260" class="ilustracion" aria-hidden="true">
+            <defs>
+              <linearGradient id="gradPrisma" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#8fb4d9" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#efc3b3" stop-opacity="0.16" />
+              </linearGradient>
+              <linearGradient id="gradHaz" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#efc3b3" stop-opacity="0.34" />
+                <stop offset="100%" stop-color="#efc3b3" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+
+            <polygon points="160,126 274,78 274,178" fill="url(#gradHaz)" />
+            <polygon points="160,68 104,178 216,178" fill="url(#gradPrisma)" class="s-bruma" stroke-width="1.8" stroke-linejoin="round" />
+            <line x1="48" y1="142" x2="132" y2="124" class="s-texto" stroke-width="1.6" stroke-linecap="round" opacity="0.7" />
+            <line x1="186" y1="120" x2="268" y2="96" class="s-calido" stroke-width="2" stroke-linecap="round" />
+            <line x1="194" y1="136" x2="264" y2="152" class="s-bruma" stroke-width="1.7" stroke-linecap="round" opacity="0.85" />
+            <circle class="destello" cx="160" cy="126" r="4.5" />
+          </svg>
+        </div>
+
+        <div class="text-box">
+          <h2>XI</h2>
+          <p>
+            Amo y detesto que seas terco, como cuando te quiero dar
+            algún remedio para la gripe y no me dejas; solo quiero cuidarte.
+            Amo que seas sentimental o que expreses ese sentimiento por las cosas...
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         CIERRE
+         ========================================== -->
+    <section class="scene scene--cierre" data-scene>
+      <div class="halo halo--uno"></div>
+
+      <div class="content content--tarjeta">
+        <span class="tag">El final de esta pequeña historia</span>
+        <h2>En resumen</h2>
+        <p>
+          Te amo por quien me has demostrado ser, por quien eres.
+          Y esta es mi forma de expresártelo; posiblemente ya lo has notado,
+          pero así soy yo. Yo no sé sentir poquito; a veces eso es malo, pero me gusta
+          verlo como algo bueno.
+        </p>
+        <button class="btn-volver" id="btnVolver" type="button">
+          Volver a leer desde el inicio
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,486 @@
+:root {
+  /* Protagonista: azul marino */
+  --azul-marino: #12294a;
+  --azul-marino-brillo: #23497a;
+  --azul-marino-profundo: #081324;
+  --azul-bruma: #8fb4d9;
+
+  /* Contraste cálido y romántico */
+  --acento-calido: #efc3b3;
+  --texto-principal: #f8f6f2;
+  --texto-suave: rgba(248, 246, 242, 0.86);
+
+  /* Tipografías: serif expresiva para títulos, sans limpia para leer */
+  --fuente-titulo: Georgia, "Times New Roman", serif;
+  --fuente-lectura: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --curva-suave: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Encaje por escena: cada sección se ajusta a la pantalla completa */
+html {
+  scroll-snap-type: y mandatory;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  font-family: var(--fuente-titulo);
+  background: radial-gradient(
+    circle at 20% 15%,
+    var(--azul-marino-brillo),
+    var(--azul-marino) 42%,
+    var(--azul-marino-profundo) 85%
+  ) fixed;
+  background-color: var(--azul-marino-profundo);
+  color: var(--texto-principal);
+  overflow-x: hidden;
+  line-height: 1.65;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- Indicadores de progreso ---------- */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--azul-bruma), var(--acento-calido));
+  z-index: 20;
+  transition: width 0.2s ease-out;
+}
+
+.scene-dots {
+  position: fixed;
+  top: 50%;
+  right: max(0.35rem, env(safe-area-inset-right));
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  z-index: 20;
+}
+
+.dot {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.dot::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(143, 180, 217, 0.45);
+  transition: height 0.35s var(--curva-suave), background 0.35s ease;
+}
+
+.dot:hover::before {
+  background: var(--azul-bruma);
+}
+
+.dot[aria-current="step"]::before {
+  height: 18px;
+  background: var(--acento-calido);
+}
+
+/* ---------- Escenas ---------- */
+.scene {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* el padding derecho deja espacio a los puntos de progreso */
+  padding: clamp(2rem, 6vh, 3.5rem) calc(clamp(1.25rem, 5vw, 2.5rem) + 1.25rem);
+  overflow: hidden;
+}
+
+/* Halos suaves que "respiran" */
+.halo {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(75px);
+  pointer-events: none;
+  opacity: 0.35;
+  animation: respirarHalo 11s ease-in-out infinite alternate;
+}
+
+.halo--uno {
+  width: clamp(190px, 45vw, 310px);
+  height: clamp(190px, 45vw, 310px);
+  background: var(--azul-bruma);
+  top: 10%;
+  right: 6%;
+}
+
+.halo--dos {
+  width: clamp(210px, 50vw, 340px);
+  height: clamp(210px, 50vw, 340px);
+  background: var(--acento-calido);
+  bottom: 8%;
+  left: 5%;
+  opacity: 0.2;
+  animation-delay: -5s;
+}
+
+@keyframes respirarHalo {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(14px, -18px) scale(1.06);
+  }
+}
+
+.content,
+.layout {
+  position: relative;
+  z-index: 2;
+  max-width: 860px;
+  width: 100%;
+}
+
+.content {
+  text-align: center;
+  max-width: 620px;
+}
+
+/* Móvil primero: ilustración arriba, texto abajo */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  align-items: center;
+  text-align: center;
+}
+
+/* Tarjeta semitransparente para garantizar legibilidad */
+.text-box,
+.content--tarjeta {
+  background: rgba(8, 19, 36, 0.58);
+  border: 1px solid rgba(143, 180, 217, 0.18);
+  border-radius: 20px;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+}
+
+.text-box p,
+.content p {
+  max-width: 46ch;
+  margin-inline: auto;
+}
+
+.tag {
+  display: inline-block;
+  font-family: var(--fuente-lectura);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--acento-calido);
+  margin-bottom: 0.85rem;
+}
+
+h1,
+h2 {
+  font-weight: 400;
+  line-height: 1.25;
+  margin-bottom: 0.9rem;
+}
+
+h1 {
+  font-size: clamp(1.85rem, 6vw, 3.1rem);
+}
+
+h2 {
+  font-size: clamp(1.45rem, 4.8vw, 2.3rem);
+  color: var(--acento-calido);
+}
+
+p {
+  font-family: var(--fuente-lectura);
+  font-size: clamp(1rem, 3.8vw, 1.15rem);
+  color: var(--texto-suave);
+}
+
+/* Señal de inicio: también es un botón para quien prefiera tocar */
+.hint {
+  margin-top: 2rem;
+  padding: 0.6rem 1rem;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  font-family: var(--fuente-lectura);
+  font-size: 0.92rem;
+  color: var(--azul-bruma);
+  cursor: pointer;
+  animation: deslizarSuave 2.5s ease-in-out infinite;
+}
+
+@keyframes deslizarSuave {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(6px);
+  }
+}
+
+/* ---------- Ilustraciones SVG ---------- */
+.ilustracion {
+  width: 100%;
+  max-width: clamp(170px, 48vw, 300px);
+  height: auto;
+  margin: 0 auto;
+  display: block;
+}
+
+.svg-circulo {
+  fill: rgba(143, 180, 217, 0.16);
+}
+
+.svg-trazo-principal,
+.s-calido {
+  stroke: var(--acento-calido);
+}
+
+.svg-trazo-suave {
+  stroke: var(--azul-bruma);
+  opacity: 0.85;
+}
+
+.s-bruma {
+  stroke: var(--azul-bruma);
+}
+
+.s-texto {
+  stroke: var(--texto-principal);
+}
+
+.f-calido {
+  fill: var(--acento-calido);
+}
+
+.f-bruma {
+  fill: var(--azul-bruma);
+}
+
+.f-texto {
+  fill: var(--texto-principal);
+}
+
+.destello {
+  fill: var(--texto-principal);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: parpadeoSuave 3.8s ease-in-out infinite alternate;
+}
+
+.destello:last-child {
+  fill: var(--acento-calido);
+  animation-delay: -1.6s;
+}
+
+.corazon-suave {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: latidoPausado 4.2s ease-in-out infinite;
+}
+
+.aguja-calma {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: balanceoSereno 7s ease-in-out infinite alternate;
+}
+
+@keyframes parpadeoSuave {
+  0% {
+    opacity: 0.35;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 0.95;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes latidoPausado {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes balanceoSereno {
+  0% {
+    transform: rotate(-4deg);
+  }
+  100% {
+    transform: rotate(4deg);
+  }
+}
+
+/* ---------- Transiciones al entrar a una escena ----------
+   Solo se ocultan si hay JS (clase .js en <html>), así el
+   contenido nunca queda invisible si el script falla. */
+.js .scene .visual {
+  opacity: 0;
+  transform: scale(1.08);
+  transition: opacity 1.1s var(--curva-suave), transform 1.6s var(--curva-suave);
+}
+
+.js .scene .text-box,
+.js .scene .content {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.9s var(--curva-suave) 0.25s, transform 1s var(--curva-suave) 0.25s;
+}
+
+.js .scene.is-visible .visual,
+.js .scene.is-visible .text-box,
+.js .scene.is-visible .content {
+  opacity: 1;
+  transform: none;
+}
+
+/* Zoom lento, tipo video, mientras la escena está en pantalla */
+.scene.is-visible .ilustracion {
+  animation: zoomLento 14s ease-in-out infinite alternate;
+}
+
+@keyframes zoomLento {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+/* ---------- Botón final ---------- */
+.btn-volver {
+  margin-top: 1.8rem;
+  padding: 0.85rem 1.7rem;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(239, 195, 179, 0.55);
+  background: rgba(18, 41, 74, 0.65);
+  color: var(--texto-principal);
+  font-family: var(--fuente-lectura);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.btn-volver:hover {
+  background: rgba(35, 73, 122, 0.75);
+  transform: translateY(-2px);
+}
+
+.hint:focus-visible,
+.btn-volver:focus-visible,
+.dot:focus-visible {
+  outline: 2px solid var(--acento-calido);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+/* ---------- Computadora / pantallas horizontales ---------- */
+@media (min-width: 768px) {
+  .scene {
+    padding-inline: calc(clamp(1.25rem, 5vw, 2.5rem) + 1.5rem);
+  }
+
+  .layout {
+    grid-template-columns: 1fr 1.15fr;
+    gap: 2.5rem;
+    text-align: left;
+  }
+
+  /* Alterna el lado de la ilustración para dar ritmo */
+  .layout--invertido {
+    grid-template-columns: 1.15fr 1fr;
+  }
+
+  .layout--invertido .visual {
+    order: 2;
+  }
+
+  .text-box p {
+    margin-inline: 0;
+  }
+}
+
+/* Celular acostado: pantalla baja, se usa el espacio a lo ancho */
+@media (orientation: landscape) and (max-height: 520px) {
+  .scene {
+    padding-block: 1rem;
+  }
+
+  .layout,
+  .layout--invertido {
+    grid-template-columns: 1fr 1.4fr;
+    gap: 1.25rem;
+    text-align: left;
+  }
+
+  .layout--invertido .visual {
+    order: 0;
+  }
+
+  .ilustracion {
+    max-width: 150px;
+  }
+
+  .text-box {
+    padding: 1rem 1.25rem;
+  }
+
+  .hint {
+    margin-top: 0.75rem;
+  }
+}
+
+/* ---------- Accesibilidad: menos movimiento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .js .scene .visual,
+  .js .scene .text-box,
+  .js .scene .content {
+    opacity: 1;
+    transform: none;
+  }
+}
